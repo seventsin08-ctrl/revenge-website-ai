@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X-01 — I will be back</title>
+    <meta name="description" content="X-01. I did many mistakes. They are not my scars — they are my shields and swords. 10 / 02 / 2028." />
+    <meta name="theme-color" content="#050506" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050506'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Loader -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__ring"></div>
+      <div class="loader__mark">X-01</div>
+      <div class="loader__pct"><span id="loader-pct">0</span>%</div>
+    </div>
+
+    <!-- 3D stage -->
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Column guide lines (as in the reference layout) -->
+    <div class="guides" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Header -->
+    <header class="nav">
+      <a href="#home" class="nav__logo" data-goto="0">X-01</a>
+      <nav class="nav__links" aria-label="Chapters">
+        <a href="#home" data-goto="0" class="is-active">Home</a>
+        <a href="#mistakes" data-goto="1">Mistakes</a>
+        <a href="#arsenal" data-goto="2">Arsenal</a>
+        <a href="#oath" data-goto="3">Oath</a>
+        <a href="#return" data-goto="5">Return</a>
+      </nav>
+      <button class="nav__menu" id="menu-btn" aria-label="Open chapter menu" aria-expanded="false">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </button>
+    </header>
+
+    <!-- Full-screen chapter menu -->
+    <div class="menu" id="menu" aria-hidden="true">
+      <ol>
+        <li><a href="#home" data-goto="0"><em>I.</em> I did many mistakes</a></li>
+        <li><a href="#mistakes" data-goto="1"><em>II.</em> Many, in fact</a></li>
+        <li><a href="#arsenal" data-goto="2"><em>III.</em> Shields &amp; swords</a></li>
+        <li><a href="#oath" data-goto="3"><em>IV.</em> I will beat you all</a></li>
+        <li><a href="#ego" data-goto="4"><em>V.</em> Ego &amp; obsession</a></li>
+        <li><a href="#return" data-goto="5"><em>VI.</em> 10 / 02 / 2028</a></li>
+        <li><a href="#become" data-goto="6"><em>VII.</em> What I have become</a></li>
+      </ol>
+    </div>
+
+    <!-- Side pager -->
+    <aside class="pager" aria-label="Section progress">
+      <span class="pager__num" id="pager-num">01</span>
+      <ul id="pager">
+        <li class="is-active"><button data-goto="0" aria-label="Section 1"></button></li>
+        <li><button data-goto="1" aria-label="Section 2"></button></li>
+        <li><button data-goto="2" aria-label="Section 3"></button></li>
+        <li><button data-goto="3" aria-label="Section 4"></button></li>
+        <li><button data-goto="4" aria-label="Section 5"></button></li>
+        <li><button data-goto="5" aria-label="Section 6"></button></li>
+        <li><button data-goto="6" aria-label="Section 7"></button></li>
+      </ul>
+      <span class="pager__num pager__num--total">07</span>
+    </aside>
+
+    <main id="scroller">
+      <!-- I. HERO -->
+      <section class="scene scene--hero" id="home">
+        <h1 class="display reveal">
+          <span>I did</span>
+          <span>many</span>
+          <span>mistakes</span>
+        </h1>
+        <p class="aside reveal">
+          This is not an apology. It is a record — every wrong turn, every lost round,
+          every lesson paid for in full. Read it carefully. You will want to remember
+          where it started.
+        </p>
+        <div class="scroll-cue"><span>Scroll</span><i></i></div>
+      </section>
+
+      <!-- II. MISTAKES — the "specimen" sheet -->
+      <section class="scene scene--sheet" id="mistakes">
+        <div class="sheet">
+          <article class="reveal">
+            <h2>Many, in fact.</h2>
+            <p>Too many to count and too heavy to forget. I made them loudly, I made them
+              alone, and I made them more than once. I stopped hiding from the number.</p>
+          </article>
+          <article class="reveal">
+            <h2>Not my scars.</h2>
+            <p>A scar is something that happened to you. These did not happen to me —
+              I chose them, I lived them, and I kept what they taught.</p>
+          </article>
+          <article class="reveal">
+            <h2>Shields &amp; swords.</h2>
+            <p>Every failure became armour. Every loss was sharpened into an edge.
+              What was meant to break me is what I now carry into the fight.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- III. ARSENAL -->
+      <section class="scene scene--statement" id="arsenal">
+        <h2 class="display display--left reveal">
+          <span>But those mistakes</span>
+          <span>are not my scars</span>
+        </h2>
+        <div class="cols reveal">
+          <p>They are the shields and swords that will make me stronger.</p>
+          <p>Forged in the dark, tempered by every “no”, carried without shame.</p>
+        </div>
+      </section>
+
+      <!-- IV. OATH -->
+      <section class="scene scene--oath" id="oath">
+        <p class="eyebrow reveal"><span>— The oath</span></p>
+        <h2 class="display display--huge reveal">
+          <span>And I will</span>
+          <span><em>beat you all</em></span>
+        </h2>
+      </section>
+
+      <!-- V. EGO -->
+      <section class="scene scene--ego" id="ego">
+        <h2 class="display display--right reveal">
+          <span>My ego</span>
+          <span>and obsession</span>
+          <span>on winning</span>
+        </h2>
+        <p class="aside aside--right reveal">
+          <strong>will never end.</strong>
+          Call it pride. Call it hunger. Call it whatever helps you sleep —
+          it does not rest, and neither will I.
+        </p>
+      </section>
+
+      <!-- VI. RETURN DATE -->
+      <section class="scene scene--date" id="return">
+        <p class="eyebrow reveal"><span>— Mark the date</span></p>
+        <h2 class="date reveal" aria-label="October 2, 2028">
+          <span>10</span><span class="date__sep">/</span><span>02</span><span class="date__sep">/</span><span>2028</span>
+        </h2>
+        <div class="countdown reveal" id="countdown" aria-live="off">
+          <div><b data-unit="d">000</b><small>Days</small></div>
+          <div><b data-unit="h">00</b><small>Hours</small></div>
+          <div><b data-unit="m">00</b><small>Minutes</small></div>
+          <div><b data-unit="s">00</b><small>Seconds</small></div>
+        </div>
+      </section>
+
+      <!-- VII. BECOME -->
+      <section class="scene scene--become" id="become">
+        <h2 class="display display--center reveal">
+          <span>I will be back</span>
+          <span>to show you</span>
+          <span><em>what I have become</em></span>
+        </h2>
+        <p class="signature reveal"><span>X-01</span></p>
+      </section>
+
+      <footer class="foot">
+        <span>X-01 &copy; 2028</span>
+        <span>Return protocol — armed</span>
+        <span class="foot__credit">Head scan: Lee Perry-Smith / Infinite-Realities, CC BY 3.0</span>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
