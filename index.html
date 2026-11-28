@@ -180,5 +180,16 @@
     </main>
 
     <script type="module" src="/src/main.js"></script>
+    <!-- Safety net: if the main script can't run at all, still show the site. -->
+    <script>
+      setTimeout(function () {
+        if (window.__x01Ready) return;
+        document.body.classList.add("no-webgl");
+        document.body.classList.remove("is-loading");
+        document.getElementById("loader").classList.add("is-done");
+        document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-in"); });
+      }, 15000);
+    </script>
+    <noscript><style>.loader{display:none}.reveal>*,p.reveal,.sheet article.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
   </body>
 </html>

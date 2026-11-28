@@ -23,6 +23,15 @@ npm run build    # static site in dist/
 
 `dist/` is plain static files, so you can host it anywhere: Vercel, Netlify, GitHub Pages or Cloudflare Pages.
 
+## Deploy on Render
+
+Create a **Static Site** with:
+
+- Build Command: `npm ci && npm run build`
+- Publish Directory: **`dist`**, not the repository root
+
+`render.yaml` sets this up for you if you deploy with a Render Blueprint.
+
 ## Customise
 
 - **Text:** `index.html`, one `<section class="scene">` per scene.

@@ -39,6 +39,62 @@ const KEYS = [
 ];
 
 /* ------------------------------------------------------------------
+ * Shared: sections, scroll progress, loader
+ * ------------------------------------------------------------------ */
+
+const sections = [...document.querySelectorAll(".scene")];
+const pctEl = document.getElementById("loader-pct");
+const loaderEl = document.getElementById("loader");
+let introStart = null;
+let loaded = false;
+
+function scrollProgress() {
+  const y = window.scrollY + window.innerHeight * 0.5;
+  for (let i = 0; i < sections.length; i++) {
+    const top = sections[i].offsetTop;
+    const h = sections[i].offsetHeight;
+    if (y < top + h || i === sections.length - 1) {
+      // centre of section i maps to keyframe i
+      const centre = top + h * 0.5;
+      if (y < centre) {
+        if (i === 0) return 0;
+        const prevCentre = sections[i - 1].offsetTop + sections[i - 1].offsetHeight * 0.5;
+        return i - 1 + (y - prevCentre) / (centre - prevCentre);
+      }
+      if (i === sections.length - 1) return i;
+      const nextCentre = sections[i + 1].offsetTop + sections[i + 1].offsetHeight * 0.5;
+      return i + (y - centre) / (nextCentre - centre);
+    }
+  }
+  return 0;
+}
+
+function finishLoading() {
+  if (loaded) return;
+  loaded = true;
+  window.__x01Ready = true;
+  loaderEl.classList.add("is-done");
+  document.body.classList.remove("is-loading");
+  revealVisible();
+}
+
+function webglAvailable() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")));
+  } catch {
+    return false;
+  }
+}
+
+document.body.classList.add("is-loading");
+
+/* ------------------------------------------------------------------
+ * 3D scene
+ * ------------------------------------------------------------------ */
+
+function initScene() {
+/* ------------------------------------------------------------------
  * Renderer / scene
  * ------------------------------------------------------------------ */
 
@@ -175,8 +231,6 @@ const headPivot = new THREE.Group();
 scene.add(headPivot);
 
 const manager = new THREE.LoadingManager();
-const pctEl = document.getElementById("loader-pct");
-const loaderEl = document.getElementById("loader");
 manager.onProgress = (_url, loaded, total) => {
   const p = Math.round((loaded / total) * 100);
   pctEl.textContent = p;
@@ -212,13 +266,11 @@ new GLTFLoader(manager).load("/models/LeePerrySmith.glb", (gltf) => {
   headPivot.add(mesh);
 });
 
-let introStart = null;
+manager.onError = (url) => console.warn("[X-01] asset failed to load:", url);
 manager.onLoad = () => {
   setTimeout(() => {
-    loaderEl.classList.add("is-done");
-    document.body.classList.remove("is-loading");
     introStart = performance.now();
-    revealVisible();
+    finishLoading();
   }, 400);
 };
 
@@ -236,29 +288,7 @@ composer.addPass(new OutputPass());
  * Scroll → keyframe blending
  * ------------------------------------------------------------------ */
 
-const sections = [...document.querySelectorAll(".scene")];
 let isMobile = window.innerWidth < 860;
-
-function scrollProgress() {
-  const y = window.scrollY + window.innerHeight * 0.5;
-  for (let i = 0; i < sections.length; i++) {
-    const top = sections[i].offsetTop;
-    const h = sections[i].offsetHeight;
-    if (y < top + h || i === sections.length - 1) {
-      // centre of section i maps to keyframe i
-      const centre = top + h * 0.5;
-      if (y < centre) {
-        if (i === 0) return 0;
-        const prevCentre = sections[i - 1].offsetTop + sections[i - 1].offsetHeight * 0.5;
-        return i - 1 + (y - prevCentre) / (centre - prevCentre);
-      }
-      if (i === sections.length - 1) return i;
-      const nextCentre = sections[i + 1].offsetTop + sections[i + 1].offsetHeight * 0.5;
-      return i + (y - centre) / (nextCentre - centre);
-    }
-  }
-  return 0;
-}
 
 const ease = (t) => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -366,7 +396,6 @@ function tick() {
   requestAnimationFrame(tick);
 }
 
-document.body.classList.add("is-loading");
 requestAnimationFrame(tick);
 
 window.addEventListener("resize", () => {
@@ -377,6 +406,31 @@ window.addEventListener("resize", () => {
   composer.setSize(window.innerWidth, window.innerHeight);
   bloom.setSize(window.innerWidth, window.innerHeight);
 });
+
+}
+
+// If WebGL is missing or the scene throws, fall back to the CSS-only version
+// so the page never gets stuck on the loader.
+if (webglAvailable()) {
+  try {
+    initScene();
+  } catch (err) {
+    console.error("[X-01] 3D scene failed, using fallback:", err);
+    document.body.classList.add("no-webgl");
+    finishLoading();
+  }
+} else {
+  document.body.classList.add("no-webgl");
+  setTimeout(finishLoading, 300);
+}
+
+// Last-resort safety net: never keep the loader up longer than 12s.
+setTimeout(() => {
+  if (!loaded) {
+    introStart = performance.now();
+    finishLoading();
+  }
+}, 12000);
 
 /* ------------------------------------------------------------------
  * UI: reveals, pager, nav, menu, countdown
@@ -398,7 +452,7 @@ const io = new IntersectionObserver(
 reveals.forEach((el) => io.observe(el));
 
 function revealVisible() {
-  for (const el of reveals) {
+  for (const el of document.querySelectorAll(".reveal")) {
     const r = el.getBoundingClientRect();
     if (r.top < window.innerHeight * 0.85 && r.bottom > 0) el.classList.add("is-in");
   }

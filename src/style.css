@@ -683,6 +683,30 @@ p.reveal.is-in,
 .sheet article.reveal:nth-child(2) { transition-delay: 0.45s; }
 .sheet article.reveal:nth-child(3) { transition-delay: 0.6s; }
 
+/* ---------- No-WebGL fallback: a CSS halo instead of the 3D scene ---------- */
+body.no-webgl #stage {
+  display: none;
+}
+
+body.no-webgl .vignette::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(62vmin, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.5), inset 0 0 40px rgba(255, 255, 255, 0.25);
+  transform: translate(-50%, -50%);
+  animation: halo 8s ease-in-out infinite;
+}
+
+@keyframes halo {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -52%) scale(1.04); }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .guides {
